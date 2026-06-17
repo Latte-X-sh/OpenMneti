@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "django-open-mneti"
 version = "0.1.0"
-description = "Open Mneti - an open source Django project."
+description = "Open Mneti - an open source Django project that tries to liberate the internet with free tools to use and manage your Home Internet."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "Apache-2.0"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 authors = [
     {name = "Abdulrahim Shaffy", email = "abdulrahimshaffy201@gmail.com"},
     {name = "Moses Odalo", email = "mosesodalokoyo@gmail.com"}
@@ -18,6 +18,8 @@ dependencies = [
     "asgiref>=3.11",
     "sqlparse>=0.5",
     "tzdata>=2026.2",
+    "commitizen>=4.16.3",
+    "pre-commit>=4.6.0",
 ]
 classifiers = [
     "Environment :: Web Environment",
@@ -28,6 +30,17 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Internet :: WWW/HTTP",
 ]
+
+[tool.setuptools]
+packages = ["open_mneti"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "$version"
+version_scheme = "semver2"
+version_provider = "uv"
+update_changelog_on_bump = true
+major_version_zero = true
 
 [project.urls]
 Homepage = "https://github.com/Abdulrahim201/OpenMneti"
